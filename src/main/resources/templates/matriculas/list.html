@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8" />
+    <title>Matriculas</title>
+</head>
+<body>
+<h1>Matriculas</h1>
+<a th:href="@{/admin}" sec:authorize="hasRole('ADMIN')">Admin</a>
+<form th:action="@{/logout}" method="post" style="display:inline">
+    <button type="submit">Salir</button>
+</form>
+<div>
+    <a th:href="@{/matriculas/new}" sec:authorize="hasAuthority('matricula:CREATE')">Nueva Matricula</a>
+</div>
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th><th>Estudiante</th><th>Sección</th><th>Estado</th><th>Costo</th><th>Método</th><th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="m : ${items}">
+        <td th:text="${m.matriculaId}"></td>
+        <td th:text="${m.estudianteId}"></td>
+        <td th:text="${m.seccionId}"></td>
+        <td th:text="${m.estado}"></td>
+        <td th:text="${m.costo}"></td>
+        <td th:text="${m.metodoPago}"></td>
+        <td>
+            <a th:href="@{'/matriculas/' + ${m.matriculaId} + '/edit'}" sec:authorize="hasAuthority('matricula:UPDATE')">Editar</a>
+            <form th:action="@{'/matriculas/' + ${m.matriculaId} + '/delete'}" method="post" sec:authorize="hasAuthority('matricula:DELETE')" style="display:inline">
+                <button type="submit">Eliminar</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

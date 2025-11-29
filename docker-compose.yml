@@ -1,0 +1,26 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: rbacdb
+      POSTGRES_USER: rbacuser
+      POSTGRES_PASSWORD: rbacpass
+    ports:
+      - "5432:5432"
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+
+  app:
+    build: .
+    depends_on:
+      - db
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/rbacdb
+      SPRING_DATASOURCE_USERNAME: rbacuser
+      SPRING_DATASOURCE_PASSWORD: rbacpass
+    ports:
+      - "8080:8080"
+
+volumes:
+  dbdata:

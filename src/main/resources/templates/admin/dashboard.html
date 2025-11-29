@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8" />
+    <title>Admin</title>
+    <style>
+        section{margin-bottom:20px}
+        table{border-collapse:collapse}
+        td,th{border:1px solid #ccc;padding:4px 8px}
+    </style>
+</head>
+<body>
+<h1>Administración</h1>
+<a th:href="@{/matriculas}">Ver Matriculas</a>
+<form th:action="@{/logout}" method="post" style="display:inline">
+    <button type="submit">Salir</button>
+</form>
+
+<section>
+    <h2>Crear Usuario</h2>
+    <form th:action="@{/admin/users}" method="post">
+        <input name="username" placeholder="usuario" required />
+        <input name="password" type="password" placeholder="contraseña" required />
+        <button type="submit">Crear</button>
+    </form>
+    <h3>Usuarios</h3>
+    <table>
+        <tr><th>ID</th><th>Usuario</th><th>Roles</th><th>Asignar Rol</th></tr>
+        <tr th:each="u : ${users}">
+            <td th:text="${u.id}"></td>
+            <td th:text="${u.username}"></td>
+            <td>
+                <span th:each="r : ${u.roles}" th:text="${r.name + ' '}"></span>
+            </td>
+            <td>
+                <form th:action="@{'/admin/users/' + ${u.id} + '/roles'}" method="post">
+                    <select name="roleId">
+                        <option th:each="r : ${roles}" th:value="${r.id}" th:text="${r.name}"></option>
+                    </select>
+                    <button type="submit">Asignar</button>
+                </form>
+                <form th:action="@{'/admin/users/' + ${u.id} + '/delete'}" method="post" style="margin-top:4px" th:if="${u.username != 'admin'}">
+                    <button type="submit">Eliminar Usuario</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+
+    <h2>Crear Rol</h2>
+    <form th:action="@{/admin/roles}" method="post">
+        <input name="name" placeholder="nombre rol" required />
+        <button type="submit">Crear</button>
+    </form>
+
+    <h3>Roles</h3>
+    <table>
+        <tr><th>ID</th><th>Nombre</th><th>Permisos</th><th>Editar Permisos</th></tr>
+        <tr th:each="r : ${roles}">
+            <td th:text="${r.id}"></td>
+            <td th:text="${r.name}"></td>
+            <td>
+                <span th:each="p : ${r.permissions}" th:text="${p.code + ' '}"></span>
+            </td>
+            <td>
+                <form th:action="@{'/admin/roles/' + ${r.id} + '/permissions'}" method="post">
+                    <div th:each="p : ${perms}">
+                        <label>
+                            <input type="checkbox" name="codes" th:value="${p.code}" th:checked="${r.permissions.contains(p)}" />
+                            <span th:text="${p.code}"></span>
+                        </label>
+                    </div>
+                    <button type="submit">Guardar</button>
+                </form>
+                <form th:action="@{'/admin/roles/' + ${r.id} + '/delete'}" method="post" style="margin-top:4px" th:if="${r.name != 'Admin'}">
+                    <button type="submit">Eliminar Rol</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Matricula</title>
+    <style>label{display:block;margin-top:8px}</style>
+    </head>
+<body>
+<h1>Matricula</h1>
+<form th:action="@{/matriculas}" method="post">
+    <input type="hidden" th:if="${matricula.matriculaId}" th:name="matriculaId" th:value="${matricula.matriculaId}" />
+    <label>Estudiante ID <input name="estudianteId" th:value="${matricula.estudianteId}" required/></label>
+    <label>Sección ID <input name="seccionId" th:value="${matricula.seccionId}" required/></label>
+    <label>Estado <input name="estado" th:value="${matricula.estado}" required/></label>
+    <label>Costo <input name="costo" th:value="${matricula.costo}" required/></label>
+    <label>Método de pago <input name="metodoPago" th:value="${matricula.metodoPago}"/></label>
+    <button type="submit">Guardar</button>
+    <a th:href="@{/matriculas}">Volver</a>
+</form>
+</body>
+</html>
